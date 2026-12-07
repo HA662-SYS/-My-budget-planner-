@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyMoney Split</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#0B0E17;
+    color:white;
+}
+
+.header{
+    padding:20px;
+}
+
+.logo{
+    color:#00D26A;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#aaa;
+    margin-top:5px;
+}
+
+.card{
+    background:#161B27;
+    margin:15px;
+    padding:20px;
+    border-radius:20px;
+}
+
+.income{
+    font-size:32px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.section-title{
+    margin-bottom:10px;
+    color:#00D26A;
+}
+
+.bar{
+    background:#333;
+    height:10px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:8px;
+}
+
+.fill{
+    height:100%;
+}
+
+.needs{
+    width:60%;
+    background:#4D8DFF;
+}
+
+.wants{
+    width:20%;
+    background:#FF9F43;
+}
+
+.savings{
+    width:20%;
+    background:#00D26A;
+}
+
+.category{
+    margin-top:15px;
+}
+
+.quick-add{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:10px;
+}
+
+.quick-btn{
+    background:#20273A;
+    border:none;
+    color:white;
+    padding:15px 8px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.goal{
+    text-align:center;
+}
+
+.goal-progress{
+    color:#00D26A;
+    font-size:18px;
+    margin-top:10px;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#161B27;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:15px 8px;
+    padding-bottom:max(15px, env(safe-area-inset-bottom));
+}
+
+.nav-item{
+    color:#999;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+.active{
+    color:#00D26A;
+    font-weight:bold;
+}
+
+.add-btn{
+    background:#00D26A;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    color:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    font-weight:bold;
+    margin-top:-20px;
+    flex:0 0 55px;
+}
+
+@media (max-width:360px){
+    .nav-item{font-size:11px;}
+    .quick-btn{font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">💰 MyMoney Split</div>
+    <div class="subtitle">Your Money, Your Rules</div>
+</div>
+
+<div class="card">
+    <div>Monthly Income</div>
+    <div class="income">Rs. 200,000</div>
+</div>
+
+<div class="card">
+    <div class="section-title">Budget Allocation</div>
+
+    <div class="category">
+        🔵 Needs 60% - Rs.120,000
+        <div class="bar">
+            <div class="fill needs"></div>
+        </div>
+    </div>
+
+    <div class="category">
+        🟠 Wants 20% - Rs.40,000
+        <div class="bar">
+            <div class="fill wants"></div>
+        </div>
+    </div>
+
+    <div class="category">
+        🟢 Savings 20% - Rs.40,000
+        <div class="bar">
+            <div class="fill savings"></div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="section-title">Quick Add</div>
+
+    <div class="quick-add">
+        <button class="quick-btn" type="button">🍔 Food</button>
+        <button class="quick-btn" type="button">⛽ Fuel</button>
+        <button class="quick-btn" type="button">🚌 Travel</button>
+        <button class="quick-btn" type="button">🛒 Shopping</button>
+        <button class="quick-btn" type="button">💡 Bills</button>
+        <button class="quick-btn" type="button">💰 Savings</button>
+    </div>
+</div>
+
+<div class="card goal">
+    <div class="section-title">🎯 Dream Bike</div>
+    <h2>Rs.245,000 / Rs.800,000</h2>
+    <div class="goal-progress">30.6% Complete</div>
+</div>
+
+<div style="height:100px"></div>
+
+<div class="bottom-nav">
+    <div class="nav-item active">🏠 Home</div>
+    <div class="nav-item">🎯 Goals</div>
+    <div class="add-btn">+</div>
+    <div class="nav-item">📊 Stats</div>
+    <div class="nav-item">⚙️ Settings</div>
+</div>
+
+</body>
+</html>
