@@ -1,158 +1,39 @@
 # MyMoney Split 💰
+**Your Money, Your Rules.**
 
-Your Money, Your Rules.
+A mobile-friendly personal budget tracker. This repository contains a working HTML/CSS/JavaScript Progressive Web App (PWA), not a Flutter project.
 
-MyMoney Split is a personal finance and budgeting application designed to help users manage income, expenses, savings goals, and financial growth using customizable budget allocation.
+## Features
+- Set monthly income in LKR
+- **Manual budget allocation:** enter your own Needs, Wants and Savings amounts. The app does not calculate or apply a 50/30/20 split.
+- Add, edit and delete expenses
+- Quick Add shortcuts
+- Savings goals and contributions
+- Monthly spending and budget-usage summaries
+- Dark/light appearance
+- Export/import JSON backup
+- Local device storage and offline caching after the first successful load
 
-> **Current project status:** This repository currently contains the initial HTML/CSS dashboard prototype (`index.html`). The feature list and Flutter architecture below describe the planned full application; those features are not all implemented in this prototype yet.
+## Publish with GitHub Pages
+1. Upload all files and the `icons` folder to the repository root (not inside another nested folder).
+2. Open repository **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Choose branch **main** and folder **/(root)**, then Save.
+5. Wait for deployment, then open the Pages URL using HTTPS.
 
----
+## Install on Android
+Open the published HTTPS website in Chrome, wait for it to load, then use Chrome menu → **Install app** or **Add to Home screen**.
 
-## Features (Planned)
+## Data & privacy
+App data is stored in the browser on the device using localStorage. It is not automatically synced to GitHub or another device. Use Settings → Export backup regularly. Clearing browser/site data can remove app data.
 
-### Budget Planning
-- Monthly income setup
-- Custom budget allocation
-- Live percentage adjustment
-- Category-based budgeting
-- Real-time calculations
+## Project files
+- `index.html` – app screens and forms
+- `style.css` – responsive styling
+- `script.js` – app behaviour and local data
+- `manifest.json` – PWA installation metadata
+- `service-worker.js` – offline caching
+- `icons/` – app icons
 
-### Expense Tracking
-- Add expenses
-- Quick Add expenses
-- Expense history
-- Category tracking
-
-### Savings Goals
-- Bike Fund
-- House Fund
-- Travel Fund
-- Emergency Fund
-- Custom goals
-
-### Money Tree
-Watch your money tree grow as you save money and achieve financial goals.
-
-### What-If Simulator
-Simulate future savings based on additional monthly contributions.
-
-### Statistics
-- Monthly review
-- Financial health score
-- Expense breakdown
-- Savings reports
-
-### Appearance
-- Dark Theme
-- Modern Dashboard
-- Premium Glass UI
-
----
-
-## Planned Screens
-
-1. Splash Screen
-2. Theme Selection
-3. Budget Setup
-4. Dashboard
-5. Quick Add Expense
-6. Expense Details
-7. Goals
-8. Money Tree
-9. What-If Simulator
-10. Statistics
-11. Settings
-
----
-
-## Planned Tech Stack
-
-Frontend:
-- Flutter
-
-State Management:
-- Riverpod
-
-Database:
-- SQLite
-
-Charts:
-- FL Chart
-
-Settings:
-- Shared Preferences
-
----
-
-## Planned App Structure
-
-```text
-/lib
-  /screens
-    /splash
-    /theme_selection
-    /budget_setup
-    /dashboard
-    /expenses
-    /goals
-    /money_tree
-    /simulator
-    /statistics
-    /settings
-  /models
-    income.dart
-    expense.dart
-    goal.dart
-    budget.dart
-  /services
-    database_service.dart
-    goal_service.dart
-    budget_service.dart
-  /widgets
-    budget_card.dart
-    goal_card.dart
-    expense_tile.dart
-```
-
----
-
-## App Icon Concept
-
-- Circular Split Ring
-- Growth Plant
-- Savings Concept
-
----
-
-## Planned Version 1.0
-
-- [ ] Dashboard
-- [ ] Custom Budget Split
-- [ ] Goals
-- [ ] Money Tree
-- [ ] What-If Simulator
-- [ ] Statistics
-- [ ] Quick Add
-
----
-
-## Future Roadmap
-
-### Version 1.1
-- PDF Export
-- Excel Export
-
-### Version 1.2
-- Cloud Backup
-- Sync Across Devices
-
-### Version 2.0
-- Family Budget
-- Shared Goals
-- AI Insights
-
----
-
-## Slogan
-
-Your Money, Your Rules.
+## Version 1.0
+Personal budgeting, expense tracking and savings goals.
