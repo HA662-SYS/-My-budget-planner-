@@ -1,45 +1,29 @@
-# MyMoney Split 💰
-**Your Money, Your Rules.**
+# MyMoney Split
 
-A mobile-friendly personal finance and budgeting PWA built with HTML, CSS and JavaScript.
+A mobile-friendly, installable Progressive Web App (PWA) for personal budgeting. Designed for LKR and offline use after the first successful load.
 
-## Main features
-- Add income entries at different times (salary, overtime, bonus, other income)
-- Monthly income total updates automatically from all income entries
-- Set a custom percentage ratio for Needs, Wants and Savings
-- Ratio must total 100%; no fixed 50/30/20 rule is imposed
-- Budget amounts are recalculated automatically whenever monthly income or the ratio changes
-- Add, edit and delete expenses
-- Quick Add expense shortcuts
-- Savings goals and contributions
-- Monthly spending and budget-usage summaries
-- Dark/light theme
-- Export/import JSON backup
-- Local device storage and offline caching after the first successful load
+## Features
+- Add multiple income records (salary, overtime, bonus, etc.).
+- Set custom Needs / Wants / Savings percentages. The three percentages must total 100%.
+- Automatically calculates category allocations from total income.
+- Add and delete expenses with category and date.
+- Money Tree growth is based on the **total current savings balance** (total income minus total recorded expenses).
+- Monthly and yearly financial history.
+- Export and import a JSON backup.
+- Local device storage and offline caching.
 
-## Example
-If your custom ratio is Needs 50%, Wants 30%, Savings 20%, and you add income records totalling Rs. 130,000 for the month, the app allocates Rs. 65,000, Rs. 39,000 and Rs. 26,000 respectively. Change the ratio at any time; the allocations update automatically.
+## Publish with GitHub Pages (phone-friendly)
+1. Create a new public GitHub repository.
+2. Upload **all files and folders inside this ZIP**. Do not upload only the ZIP file.
+3. Open the repository's **Settings**.
+4. Find **Pages** (sometimes under the Code and automation section).
+5. Under Build and deployment, choose **Deploy from a branch**.
+6. Select branch **main** and folder **/(root)**, then Save.
+7. Wait for GitHub Pages to publish. Open the website link GitHub displays.
+8. Open the published site in Chrome. Use the browser menu and choose **Install app** or **Add to Home screen**.
 
-## Publish with GitHub Pages
-1. Upload all files and the `icons` folder to the repository root (not inside another nested folder).
-2. Open repository **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Choose branch **main** and folder **/(root)**, then Save.
-5. Wait for deployment, then open the Pages URL using HTTPS.
-
-## Install on Android
-Open the published HTTPS website in Chrome, wait for it to load, then use Chrome menu → **Install app** or **Add to Home screen**.
-
-## Data & privacy
-Income entries, ratios, expenses and goals are stored in the browser on this device using localStorage. They are not automatically synced to GitHub or another device. Use Settings → Export backup regularly. Clearing browser/site data can remove app data. Income totals and splits are calculated for the current calendar month.
-
-## Project files
-- `index.html` – app screens and forms
-- `style.css` – responsive styling
-- `script.js` – app behaviour, custom ratio calculations and local data
-- `manifest.json` – PWA installation metadata
-- `service-worker.js` – offline caching
-- `icons/` – app icons
-
-## Version 1.1
-Custom ratio money split and multiple income entries.
+## Important
+- The app stores data in this browser on this device. Clearing browser/app data can remove it. Export backups regularly.
+- GitHub Pages requires an internet connection for the first visit and initial service-worker caching. After that, the app shell works offline.
+- Data does not automatically sync between devices. Cloud backup/sync is not included in this version.
+- Savings is calculated as total income minus total expenses. For a dedicated savings account balance, record transfers/withdrawals consistently; a future version can add explicit savings transactions.
