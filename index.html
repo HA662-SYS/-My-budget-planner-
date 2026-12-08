@@ -17,13 +17,13 @@
     <div class="card income-card">
       <div class="muted">Monthly Income</div>
       <div class="income" id="incomeValue">Rs. 0</div>
-      <button class="text-btn" data-open="incomeModal">✎ Edit income</button>
+      <div class="income-actions"><button class="primary-btn" id="addIncomeBtn">＋ Add Income</button><button class="text-btn" data-open="incomeHistoryModal">Income history</button></div>
     </div>
     <div class="card">
-      <div class="section-head"><h2>Manual Budget Allocation</h2><button class="text-btn" data-open="budgetModal">✎ Edit</button></div>
-      <p class="muted small">Set each budget amount yourself. No automatic 50/30/20 split.</p>
+      <div class="section-head"><h2>Custom Money Split</h2><button class="text-btn" data-open="ratioModal">✎ Set Ratio</button></div>
+      <p class="muted small">Choose your own percentages. Amounts automatically adjust whenever you add income.</p>
       <div id="budgetSummary"></div>
-      <div class="total-line"><span>Total allocated</span><strong id="allocatedTotal">Rs. 0</strong></div>
+      <div class="total-line"><span>Total split</span><strong id="allocatedTotal">Rs. 0 · 100%</strong></div>
     </div>
     <div class="card">
       <div class="section-head"><h2>Monthly Overview</h2><span class="muted small" id="monthLabel"></span></div>
@@ -31,6 +31,7 @@
         <div><span class="muted small">Spent</span><strong id="spentValue">Rs. 0</strong></div>
         <div><span class="muted small">Remaining income</span><strong id="remainingValue">Rs. 0</strong></div>
       </div>
+      <div class="income-history-preview" id="incomeSummary"></div>
     </div>
     <div class="card">
       <h2>Quick Add</h2>
@@ -87,8 +88,9 @@
   <button class="nav-item" data-page="settings">⚙️<span>Settings</span></button>
 </nav>
 
-<div class="modal hidden" id="incomeModal"><form class="modal-box" id="incomeForm"><div class="section-head"><h2>Monthly Income</h2><button type="button" class="close-btn" data-close>✕</button></div><label>Income (LKR)<input id="incomeInput" type="number" min="0" step="0.01" required></label><button class="primary-btn full">Save income</button></form></div>
-<div class="modal hidden" id="budgetModal"><form class="modal-box" id="budgetForm"><div class="section-head"><h2>Manual Budget</h2><button type="button" class="close-btn" data-close>✕</button></div><p class="muted small">Enter the amount you want to allocate to each category.</p><label>🔵 Needs budget (LKR)<input id="needsInput" type="number" min="0" step="0.01" required></label><label>🟠 Wants budget (LKR)<input id="wantsInput" type="number" min="0" step="0.01" required></label><label>🟢 Savings budget (LKR)<input id="savingsInput" type="number" min="0" step="0.01" required></label><button class="primary-btn full">Save allocation</button></form></div>
+<div class="modal hidden" id="incomeModal"><form class="modal-box" id="incomeForm"><div class="section-head"><h2>Add Income</h2><button type="button" class="close-btn" data-close>✕</button></div><label>Income source<input id="incomeSource" maxlength="60" placeholder="e.g. Salary, Overtime, Bonus" required></label><label>Amount (LKR)<input id="incomeInput" type="number" min="0.01" step="0.01" required></label><label>Date received<input id="incomeDate" type="date" required></label><button class="primary-btn full">＋ Save Income</button></form></div>
+<div class="modal hidden" id="incomeHistoryModal"><div class="modal-box"><div class="section-head"><h2>Income History</h2><button type="button" class="close-btn" data-close>✕</button></div><div id="incomeHistoryList" class="list"></div></div></div>
+<div class="modal hidden" id="ratioModal"><form class="modal-box" id="ratioForm"><div class="section-head"><h2>Set Your Money Split</h2><button type="button" class="close-btn" data-close>✕</button></div><p class="muted small">Set the percentage for each category. The total must equal exactly 100%.</p><label>🔵 Needs (%)<input id="needsRatio" type="number" min="0" max="100" step="0.1" required></label><label>🟠 Wants (%)<input id="wantsRatio" type="number" min="0" max="100" step="0.1" required></label><label>🟢 Savings (%)<input id="savingsRatio" type="number" min="0" max="100" step="0.1" required></label><div class="total-line"><span>Total ratio</span><strong id="ratioTotal">100%</strong></div><p id="ratioError" class="form-error"></p><button class="primary-btn full">Save Ratio</button></form></div>
 <div class="modal hidden" id="expenseModal"><form class="modal-box" id="expenseForm"><div class="section-head"><h2 id="expenseModalTitle">Add Expense</h2><button type="button" class="close-btn" data-close>✕</button></div><label>Reason / item<input id="expenseName" maxlength="70" placeholder="e.g. Lunch" required></label><label>Amount (LKR)<input id="expenseAmount" type="number" min="0.01" step="0.01" required></label><label>Budget area<select id="expenseCategory"><option>Needs</option><option>Wants</option><option>Savings</option></select></label><label>Date<input id="expenseDate" type="date" required></label><input type="hidden" id="expenseId"><button class="primary-btn full">Save expense</button></form></div>
 <div class="modal hidden" id="goalModal"><form class="modal-box" id="goalForm"><div class="section-head"><h2>Add Savings Goal</h2><button type="button" class="close-btn" data-close>✕</button></div><label>Goal name<input id="goalName" maxlength="60" placeholder="e.g. Dream Bike" required></label><label>Target amount (LKR)<input id="goalTarget" type="number" min="1" step="0.01" required></label><label>Already saved (LKR)<input id="goalSaved" type="number" min="0" step="0.01" value="0" required></label><button class="primary-btn full">Save goal</button></form></div>
 <div class="modal hidden" id="contributeModal"><form class="modal-box" id="contributeForm"><div class="section-head"><h2>Add to goal</h2><button type="button" class="close-btn" data-close>✕</button></div><label>Amount (LKR)<input id="contributeAmount" type="number" min="0.01" step="0.01" required></label><input type="hidden" id="contributeGoalId"><button class="primary-btn full">Add savings</button></form></div>
